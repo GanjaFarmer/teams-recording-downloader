@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Recording Downloader for Teams",
+  "description": "Save Teams meeting recordings you can play (stored in OneDrive or SharePoint) as MP4. Not affiliated with Microsoft.",
+  "version": "1.0.5",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "webRequest",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://sharepoint.com/*",
+    "https://*.sharepoint.com/*",
+    "https://sharepoint.us/*",
+    "https://*.sharepoint.us/*",
+    "https://svc.ms/*",
+    "https://*.svc.ms/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.sharepoint.com/*",
+        "https://*.sharepoint.us/*"
+      ],
+      "js": [
+        "site-config.js",
+        "logger.js",
+        "download-manager.js",
+        "content-bridge.js",
+        "site-adapter.js",
+        "content.js",
+        "player-button.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Recording Downloader for Teams",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js",
+        "styles/download-manager.css",
+        "styles/player-button.css"
+      ],
+      "matches": [
+        "https://*.sharepoint.com/*",
+        "https://*.sharepoint.us/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; child-src 'self';"
+  }
+}
